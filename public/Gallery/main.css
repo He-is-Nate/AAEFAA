@@ -1,0 +1,52 @@
+/* PAGE CSS: Gallery header, image grid, lightbox, footer, and motion rules */
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap');
+:root{--blue:#28a9dc;--deep:#313477}
+/* BASE: Global sizing, typography, theme colors, and link defaults. */
+*{box-sizing:border-box}
+body{margin:0;font-family:'Open Sans',Arial,sans-serif;color:var(--deep);line-height:1.55}
+a{color:inherit;text-decoration:none}
+/* HEADER: Shared navigation bar and active page state. */
+.header{height:80px;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff}
+.header img{width:130px;height:41px;object-fit:contain}
+.nav{display:flex;gap:28px;font-size:14px}
+.nav a{padding:7px 9px}
+.nav .active{background:#ffffff1f;border-radius:20px}
+/* GALLERY HEADER: Page title and supporting description. */
+.gallery-head{text-align:center;padding:105px 24px 70px}
+.gallery-head h1{font-size:70px;line-height:1;margin:0 0 45px;text-transform:uppercase;color:#111}
+.gallery-head p{font-size:24px;color:#111}
+/* GALLERY GRID: Image layout; JavaScript adds lightbox interaction. */
+.gallery-grid{max-width:1250px;margin:auto;padding:0 5% 150px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.gallery-grid img{width:100%;height:310px;object-fit:cover;border-radius:28px;background:#ddd}
+.gallery-grid img:first-child,.gallery-grid img:nth-child(4){height:650px;grid-row:span 2}
+/* FOOTER: Contact content, social links, navigation, and legal row. */
+.footer{padding:60px 5%;background:var(--blue);color:#fff}
+.footer-inner{max-width:1160px;margin:auto;padding:35px;display:grid;grid-template-columns:140px 1fr 280px;gap:40px;background:#208bb5;border-radius:28px;font-size:13px}
+.footer-inner img{width:130px}
+.footer h4{margin:0 0 4px}
+.footer p{margin:0 0 20px}
+.social-links{display:flex;gap:18px;margin-top:24px}.social-links a{display:grid;place-items:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.65);border-radius:50%;text-decoration:none!important;transition:background .2s ease,color .2s ease}.social-links a:hover{background:#fff;color:#208bb5}
+.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-weight:700}
+.footer-bottom{max-width:1160px;margin:25px auto 0;display:flex;justify-content:space-between;font-size:12px}
+.footer-bottom span:last-child{display:flex;gap:22px;text-decoration:underline}
+.scroll-top{position:fixed;right:24px;bottom:24px;z-index:10;display:grid;place-items:center;width:44px;height:44px;background:var(--deep);color:#fff;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.2);font-size:16px;transition:transform .2s ease,background .2s ease}.scroll-top:hover{background:var(--blue);transform:translateY(-3px)}
+/* RESPONSIVE: Collapse gallery grid to one column on small screens. */
+@media(max-width:760px){.header{height:auto;align-items:flex-start}
+.nav{gap:3px;flex-wrap:wrap;justify-content:flex-end;font-size:11px}
+.gallery-head h1{font-size:48px}
+.gallery-head p{font-size:18px}
+.gallery-grid{grid-template-columns:1fr;padding:0 22px 75px}
+.gallery-grid img,.gallery-grid img:first-child,.gallery-grid img:nth-child(4){height:280px;grid-row:auto}
+.footer-inner{grid-template-columns:1fr;padding:28px}
+.footer-bottom{display:block}
+.footer-bottom span:last-child{margin-top:15px;flex-wrap:wrap}
+}
+
+/* MOTION: Reveals, hover treatment, lightbox, and reduced-motion rules. */
+.page-enter main,.page-enter .footer{opacity:0;transition:opacity .2s ease}.page-ready main,.page-ready .footer{opacity:1}.page-exit main,.page-exit .footer{opacity:0;transition:opacity .2s ease}
+.header{position:sticky;top:0;z-index:20;transition:box-shadow .25s ease,backdrop-filter .25s ease}.header.is-scrolled{box-shadow:0 8px 24px rgba(23,26,45,.16);backdrop-filter:blur(8px)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .42s ease var(--delay,0ms),transform .42s ease var(--delay,0ms)}.reveal.is-visible{opacity:1;transform:none}
+.gallery-grid img{cursor:zoom-in;transition:opacity .7s ease var(--delay,0ms),transform .45s ease,filter .45s ease;outline:none}.gallery-grid img:hover,.gallery-grid img:focus-visible{transform:scale(1.04);filter:brightness(.82)}
+.lightbox{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:5vw;background:rgba(13,16,35,.88);animation:fade-in .25s ease}.lightbox figure{max-width:min(1000px,92vw);max-height:90vh;margin:0;text-align:center;color:#fff;animation:lightbox-in .3s ease}.lightbox img{display:block;max-width:100%;max-height:78vh;object-fit:contain;border-radius:12px}.lightbox figcaption{padding-top:14px;font-size:14px}.lightbox-close{position:absolute;top:24px;right:28px;border:0;background:none;color:#fff;font-size:38px;line-height:1;cursor:pointer}.lightbox-open{overflow:hidden}@keyframes fade-in{from{opacity:0}to{opacity:1}}@keyframes lightbox-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page-enter main,.page-enter .footer,.page-exit main,.page-exit .footer,.reveal,.lightbox figure{opacity:1;transform:none;transition:none;animation:none}.header,.gallery-grid img{transition:none}}
+

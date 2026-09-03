@@ -1,0 +1,58 @@
+/* PAGE CSS: Membership introduction, application steps, footer, and motion rules */
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap');
+:root{--blue:#28a9dc;--deep:#313477}
+/* BASE: Global sizing, typography, theme colors, and link defaults. */
+*{box-sizing:border-box}
+body{margin:0;font-family:'Open Sans',Arial,sans-serif;color:var(--deep);line-height:1.55}
+a{color:inherit;text-decoration:none}
+/* HEADER: Shared navigation bar and active page state. */
+.header{height:80px;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff}
+.header img{width:130px;height:41px;object-fit:contain}
+.nav{display:flex;gap:28px;font-size:14px;align-items:center}
+.nav a{padding:7px 9px}
+.nav .active{background:#ffffff1f;border-radius:20px}
+/* INTRO: Membership page title and lead-in spacing. */
+.intro{text-align:center;padding:115px 24px 135px}
+.intro h1{font-size:74px;line-height:1;margin:0;text-transform:uppercase}
+/* STEPS: Three-card application journey; cards stack on mobile. */
+.steps{max-width:1250px;margin:auto;padding:0 5% 130px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+/* STEP CARD: Flexible copy keeps headings and actions from clipping. */
+.step{display:flex;flex-direction:column;background:#f3f3f3;border-radius:28px;overflow:hidden;min-height:620px}
+.step-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:58px 48px 48px}
+.step small{display:inline-block;padding:6px 12px;border-radius:999px;background:#dcecf2;font-size:14px;font-weight:700;line-height:1.2;text-transform:uppercase;letter-spacing:.04em}
+.step h2{max-width:100%;font-size:30px;line-height:1.08;text-transform:uppercase;margin:25px 0 18px;overflow-wrap:break-word}
+.step p{font-size:16px;margin:0 0 28px}
+.step a{margin-top:auto;font-weight:700;font-size:16px}
+.step-image{height:250px;background:#ddd url('../images/v11202_70531.png') center/cover}
+/* FOOTER: Contact content, social links, navigation, and legal row. */
+.footer{padding:60px 5%;background:var(--blue);color:#fff}
+.footer-inner{max-width:1160px;margin:auto;padding:35px;display:grid;grid-template-columns:140px 1fr 280px;gap:40px;background:#208bb5;border-radius:28px;font-size:13px}
+.footer-inner img{width:130px}
+.footer h4{margin:0 0 4px}
+.footer p{margin:0 0 20px}
+.social-links{display:flex;gap:18px;margin-top:24px}.social-links a{display:grid;place-items:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.65);border-radius:50%;text-decoration:none!important;transition:background .2s ease,color .2s ease}.social-links a:hover{background:#fff;color:#208bb5}
+.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-weight:700}
+.footer-bottom{max-width:1160px;margin:25px auto 0;display:flex;justify-content:space-between;font-size:12px}
+.footer-bottom span:last-child{display:flex;gap:22px;text-decoration:underline}
+.scroll-top{position:fixed;right:24px;bottom:24px;z-index:10;display:grid;place-items:center;width:44px;height:44px;background:var(--deep);color:#fff;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.2);font-size:16px;transition:transform .2s ease,background .2s ease}.scroll-top:hover{background:var(--blue);transform:translateY(-3px)}
+/* RESPONSIVE: Stack cards and footer columns on small screens. */
+@media(max-width:760px){.header{height:auto;align-items:flex-start}
+.nav{gap:3px;flex-wrap:wrap;justify-content:flex-end;font-size:11px}
+.intro{padding:80px 22px}
+.intro h1{font-size:48px}
+.steps{grid-template-columns:1fr;padding:0 22px 75px}
+.step-copy{padding:45px 35px}
+.step h2{font-size:32px}
+.step-copy{padding:42px 30px 36px}
+.footer-inner{grid-template-columns:1fr;padding:28px}
+.footer-bottom{display:block}
+.footer-bottom span:last-child{margin-top:15px;flex-wrap:wrap}
+}
+
+/* MOTION: Reveals, card hover, page transitions, and reduced-motion rules. */
+.page-enter main,.page-enter .footer{opacity:0;transition:opacity .2s ease}.page-ready main,.page-ready .footer{opacity:1}.page-exit main,.page-exit .footer{opacity:0;transition:opacity .2s ease}
+.header{position:sticky;top:0;z-index:20;transition:box-shadow .25s ease,backdrop-filter .25s ease}.header.is-scrolled{box-shadow:0 8px 24px rgba(23,26,45,.16);backdrop-filter:blur(8px)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .42s ease var(--delay,0ms),transform .42s ease var(--delay,0ms)}.reveal.is-visible{opacity:1;transform:none}
+.step{transition:transform .25s ease,box-shadow .25s ease}.step:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(49,52,119,.14)}.step a{display:inline-block;transition:transform .2s ease}.step a:hover{transform:translateX(5px)}.step-image{transition:transform .5s ease}.step:hover .step-image{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.page-enter main,.page-enter .footer,.page-exit main,.page-exit .footer,.reveal{opacity:1;transform:none;transition:none}.header,.step,.step-image,.step a{transition:none}}
+

@@ -1,0 +1,130 @@
+<!-- FILE: Contact page entry point. -->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- HEAD: Metadata, title, page stylesheet, and icon dependency. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | AAHEFA</title>
+<link rel="stylesheet" href="./css/main.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body id="top">
+<!-- PAGE: Contact header and navigation -->
+<header class="header">
+<!-- BRAND: Shared logo link to the homepage. -->
+<a href="../Home/index.html">
+<img src="./images/v11203_654.png" alt="AAHEFA">
+</a>
+<!-- NAVIGATION: Shared site navigation; mark this page active here. -->
+<nav class="nav">
+<a href="../About Us/index.html">About us</a>
+<a href="../Programs/index.html">Programs</a>
+<a href="../Membership/index.html">Membership</a>
+<a href="../News/index.html">News</a>
+<a href="../Gallery/index.html">Gallery</a>
+<a href="../Resources/index.html">Resources</a>
+<a class="active" href="./index.html">Contact</a>
+</nav>
+</header>
+<!-- PAGE: Contact content -->
+<main>
+<!-- PAGE: Contact hero -->
+<section class="contact-hero">
+<h1>Start the<br>conversation</h1>
+</section>
+<!-- PAGE: Contact details and message form -->
+<section class="contact-main">
+<div>
+<h2>Contact us</h2>
+<div class="details">
+<div>
+<h3>Email</h3>
+<a href="mailto:info@aahefa.org">info@aahefa.org</a>
+<div class="social-links" aria-label="AAHEFA social media"><a href="https://www.facebook.com/aahefa/?locale=sw_KE" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><a href="https://www.instagram.com/aahefa/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="https://x.com/Aahefa" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a><a href="https://ke.linkedin.com/in/aahefa-financing-9900b859?trk=people-guest_people_search-card" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></div>
+</div>
+<div>
+<h3>Phone</h3>
+<a href="tel:+255714809975">+255 714 809 975</a>
+</div>
+<div>
+<h3>Office</h3>
+<p>7th Floor, Derm Complex, Plot No. 11, Block 45A, Bagamoyo Road, Kijitonyama, Dar es salaam.</p>
+</div>
+</div>
+</div>
+<!-- FORM: Contact fields; submit behavior is handled by Assets/animations.js. -->
+<form class="form" id="contactForm">
+<label>First name<input type="text" name="firstName" required>
+</label>
+<label>Last name<input type="text" name="lastName" required>
+</label>
+<label>Email<input type="email" name="email" required>
+</label>
+<label>Phone number<input type="tel" name="phone">
+</label>
+<label class="wide">Which best describes you?<select name="role" required>
+<option value="">Select one</option>
+<option>Student</option>
+<option>Government official</option>
+<option>Member agency</option>
+<option>Media</option>
+<option>Partner organization</option>
+<option>Other</option>
+</select>
+</label>
+<label class="wide">Message<textarea name="message" placeholder="Type your message..." required></textarea>
+</label>
+<button class="button" type="submit">Submit</button>
+</form>
+</section>
+<!-- PAGE: Office location map -->
+<section class="office-location" aria-labelledby="office-location-title">
+<div class="location-heading">
+<p class="eyebrow">Find us</p>
+<h2 id="office-location-title">Our office location</h2>
+<p>Visit AAHEFA at Derm Complex on Bagamoyo Road, Kijitonyama, Dar es salaam.</p>
+</div>
+<!-- MAP EMBED: External OpenStreetMap location frame. -->
+<div class="map-frame">
+<iframe title="Map showing the AAHEFA office area in Kijitonyama, Dar es salaam" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.88817585391!2d39.211568273847334!3d-6.783461093213591!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4ec1ad497705%3A0xe576ff05ccc25acb!2sThe%20Association%20of%20African%20Higher%20Education%20Financing%20Agencies!5e0!3m2!1sen!2stz!4v1788175309435!5m2!1sen!2stz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+</section>
+</main>
+<!-- PAGE: Contact footer -->
+<footer class="footer">
+<!-- FOOTER CONTENT: Shared identity, contact information, and navigation. -->
+<div class="footer-inner">
+<img src="./images/v11203_654.png" alt="AAHEFA">
+<div>
+<h4>Address</h4>
+<p>7th Floor, Derm Complex, Plot No. 11, Block 45A, Bagamoyo Road, Kijitonyama, Dar es salaam.</p>
+<h4>Contact</h4>
+<a href="tel:+255714809975">+255 714 809 975</a>
+<br>
+<a href="mailto:info@aahefa.org">info@aahefa.org</a>
+</div>
+<div class="footer-links">
+<a href="../Home/index.html">Home</a>
+<a href="../Resources/index.html">Resources</a>
+<a href="../About Us/index.html">About Us</a>
+<a href="../News/index.html">News</a>
+<a href="../Membership/index.html">Membership</a>
+<a href="../Gallery/index.html">Gallery</a>
+<a href="../Programs/index.html">Programs</a>
+<a href="./index.html">Contacts</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© 2026 AAHEFA. All rights reserved</span>
+<span>
+<a href="#">Privacy policy</a>
+<a href="#">Terms of service</a>
+<a href="#">Cookies settings</a>
+</span>
+</div>
+</footer>
+<a class="scroll-top" href="#top" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+<!-- SCRIPT: Shared site interactions, form feedback, and scroll animations. -->
+<script src="../Assets/animations.js"></script>
+</body>
+</html>

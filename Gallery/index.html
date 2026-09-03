@@ -1,0 +1,240 @@
+<!-- FILE: Gallery page entry point. -->
+<!doctype html>
+<html lang="en">
+<head>
+<!-- HEAD: Metadata, title, page stylesheet, and icon dependency. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | AAHEFA</title>
+<link rel="stylesheet" href="./css/main.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body id="top">
+<!-- PAGE: Gallery content -->
+<div class="site-shell">
+  <header class="header">
+  <!-- BRAND: Shared logo link to the homepage. -->
+  <a href="../Home/index.html">
+  <img src="./images/v11203_654.png" alt="AAHEFA">
+  </a>
+  <!-- NAVIGATION: Shared site navigation; mark this page active here. -->
+  <nav class="nav">
+  <a href="../About Us/index.html">About us</a>
+  <a href="../Programs/index.html">Programs</a>
+  <a href="../Membership/index.html">Membership</a>
+  <a href="../News/index.html">News</a>
+  <a class="active" href="./index.html">Gallery</a>
+  <a href="../Resources/index.html">Resources</a>
+  <a href="../Contacts/index.html">Contact</a>
+  </nav>
+  </header>
+
+  <main class="gallery-page">
+    <section class="gallery-intro">
+      <p class="eyebrow">AAHEFA</p>
+      <h1>Gallery</h1>
+    </section>
+
+    <section class="gallery-showcase" aria-label="AAHEFA gallery showcase">
+      <div class="showcase-stage">
+        <button class="showcase-nav showcase-prev" type="button" aria-label="Previous image">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <div class="showcase-main">
+          <img id="showcaseImage" src="" alt="AAHEFA gallery image">
+        </div>
+
+        <button class="showcase-nav showcase-next" type="button" aria-label="Next image">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+  <!-- FOOTER CONTENT: Shared identity, contact information, social links, and navigation. -->
+  <div class="footer-inner">
+  <img src="./images/v11203_654.png" alt="AAHEFA">
+  <div>
+  <h4>Address</h4>
+  <p>7th Floor, Derm Complex, Plot No. 11, Block 45A, Bagamoyo Road, Kijitonyama, Dar es salaam.</p>
+  <h4>Contact</h4>
+  <a href="tel:+255714809975">+255 714 809 975</a>
+  <br>
+  <a href="mailto:info@aahefa.org">info@aahefa.org</a>
+  <div class="social-links" aria-label="AAHEFA social media"><a href="https://www.facebook.com/aahefa/?locale=sw_KE" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><a href="https://www.instagram.com/aahefa/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="https://x.com/Aahefa" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a><a href="https://ke.linkedin.com/in/aahefa-financing-9900b859?trk=people-guest_people_search-card" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a></div>
+  </div>
+  <div class="footer-links">
+  <a href="../Home/index.html">Home</a>
+  <a href="../Resources/index.html">Resources</a>
+  <a href="../About Us/index.html">About Us</a>
+  <a href="../News/index.html">News</a>
+  <a href="../Membership/index.html">Membership</a>
+  <a href="./index.html">Gallery</a>
+  <a href="../Programs/index.html">Programs</a>
+  <a href="../Contacts/index.html">Contacts</a>
+  </div>
+  </div>
+  <div class="footer-bottom">
+  <span>© 2026 AAHEFA. All rights reserved</span>
+  <span>
+  <a href="#">Privacy policy</a>
+  <a href="#">Terms of service</a>
+  <a href="#">Cookies settings</a>
+  </span>
+  </div>
+  </footer>
+</div>
+
+<div class="lightbox" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview">
+  <button class="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+  <button class="lightbox-nav lightbox-prev" type="button" aria-label="Previous image">
+    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+  </button>
+
+  <div class="lightbox-stage">
+    <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
+    <div class="lightbox-media-wrap">
+      <img id="lightboxImage" src="" alt="Expanded gallery image">
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption">AAHEFA gallery image</div>
+    <div class="lightbox-dots" id="lightboxDots" aria-label="Image navigation dots"></div>
+  </div>
+
+  <button class="lightbox-nav lightbox-next" type="button" aria-label="Next image">
+    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+  </button>
+</div>
+<a class="scroll-top" href="#top" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+<script src="../Assets/animations.js"></script>
+<script src="../Assets/galleryImages.js"></script>
+<script>
+  (function () {
+    const galleryImages = Array.isArray(window.galleryImages) ? window.galleryImages : [];
+    const showcaseImage = document.getElementById('showcaseImage');
+    const lightbox = document.getElementById('galleryLightbox');
+    const lightboxImage = document.getElementById('lightboxImage');
+    const lightboxCaption = document.getElementById('lightboxCaption');
+    const lightboxCounter = document.getElementById('lightboxCounter');
+    const lightboxDots = document.getElementById('lightboxDots');
+    const closeButton = document.querySelector('.lightbox-close');
+    const prevButton = document.querySelector('.lightbox-prev');
+    const nextButton = document.querySelector('.lightbox-next');
+    const showcasePrev = document.querySelector('.showcase-prev');
+    const showcaseNext = document.querySelector('.showcase-next');
+
+    if (!showcaseImage || !lightbox || !lightboxImage || !lightboxCaption || !lightboxCounter || !lightboxDots) return;
+
+    const placeholderImage = '../Assets/Hero background-01.png';
+    const images = galleryImages.length ? galleryImages : [placeholderImage];
+    const AUTOPLAY_DELAY = 2500;
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let touchEndX = 0;
+    let autoplayTimer = null;
+
+    function makeCaption(index) {
+      return 'AAHEFA photo ' + (index + 1);
+    }
+
+    function renderDots() {
+      lightboxDots.innerHTML = '';
+      images.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'lightbox-dot' + (index === currentIndex ? ' is-active' : '');
+        dot.setAttribute('aria-label', 'Go to image ' + (index + 1));
+        dot.addEventListener('click', () => showImage(index));
+        lightboxDots.appendChild(dot);
+      });
+    }
+
+    function startAutoplay() {
+      clearInterval(autoplayTimer);
+      autoplayTimer = setInterval(() => {
+        if (!lightbox.classList.contains('is-open')) {
+          nextImage();
+        }
+      }, AUTOPLAY_DELAY);
+    }
+
+    function showImage(index) {
+      currentIndex = (index + images.length) % images.length;
+      showcaseImage.src = images[currentIndex];
+      showcaseImage.alt = makeCaption(currentIndex);
+      lightboxImage.src = images[currentIndex];
+      lightboxImage.alt = makeCaption(currentIndex);
+      lightboxCaption.textContent = makeCaption(currentIndex);
+      lightboxCounter.textContent = (currentIndex + 1) + ' / ' + images.length;
+      renderDots();
+      startAutoplay();
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      showImage(currentIndex);
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lightbox-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('lightbox-open');
+      document.body.style.overflow = '';
+    }
+
+    function nextImage() {
+      showImage(currentIndex + 1);
+    }
+
+    function prevImage() {
+      showImage(currentIndex - 1);
+    }
+
+    showcasePrev.addEventListener('click', () => prevImage());
+    showcaseNext.addEventListener('click', () => nextImage());
+    showcaseImage.addEventListener('click', () => openLightbox(currentIndex));
+
+    closeButton.addEventListener('click', closeLightbox);
+    prevButton.addEventListener('click', prevImage);
+    nextButton.addEventListener('click', nextImage);
+
+    lightbox.addEventListener('click', (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (lightbox.classList.contains('is-open')) {
+        if (event.key === 'Escape') closeLightbox();
+        if (event.key === 'ArrowRight') nextImage();
+        if (event.key === 'ArrowLeft') prevImage();
+      }
+    });
+
+    lightbox.addEventListener('touchstart', (event) => {
+      touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener('touchend', (event) => {
+      touchEndX = event.changedTouches[0].screenX;
+      const delta = touchEndX - touchStartX;
+      if (Math.abs(delta) > 50) {
+        if (delta < 0) nextImage();
+        else prevImage();
+      }
+    }, { passive: true });
+
+    renderDots();
+    showImage(0);
+    lightbox.addEventListener('transitionend', () => {
+      if (!lightbox.classList.contains('is-open')) {
+        startAutoplay();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

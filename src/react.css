@@ -1,0 +1,8 @@
+/* REACT APP: Small runtime defaults; page-specific visual styles remain in the original CSS files. */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0}
+button{font:inherit}
+.page-ready main,.page-ready .site-footer,.page-ready .footer{opacity:1}
+.page-enter main,.page-enter .site-footer,.page-enter .footer{opacity:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page-enter main,.page-enter .site-footer,.page-enter .footer{opacity:1}}

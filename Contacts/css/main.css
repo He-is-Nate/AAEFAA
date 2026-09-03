@@ -1,0 +1,78 @@
+/* PAGE CSS: Contact hero, details, form, map, footer, and motion rules */
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap');
+:root{--blue:#28a9dc;--deep:#313477}
+/* BASE: Global sizing, typography, theme colors, and link defaults. */
+*{box-sizing:border-box}
+body{margin:0;font-family:'Open Sans',Arial,sans-serif;color:var(--deep);line-height:1.55}
+a{color:inherit}
+/* HEADER: Shared navigation bar and active page state. */
+.header{height:80px;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;background:var(--blue);color:#fff}
+.header img{width:130px;height:41px;object-fit:contain}
+.nav{display:flex;gap:28px;font-size:14px}
+.nav a{padding:7px 9px;text-decoration:none}
+.nav .active{background:#ffffff1f;border-radius:20px}
+/* HERO: Contact page conversation heading. */
+.contact-hero{background:var(--blue);color:#fff;text-align:center;padding:145px 24px}
+.contact-hero h1{font-size:70px;line-height:1;text-transform:uppercase;margin:0}
+/* CONTACT FORM: Details column and message form column. */
+.contact-main{max-width:1250px;margin:auto;padding:100px 5%;display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.contact-main h2{font-size:46px;text-transform:uppercase;line-height:1;margin:0 0 48px}
+.details{display:grid;gap:25px}
+.details h3{margin:0;text-transform:uppercase}
+.details p{margin:0}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.form label{display:grid;gap:7px}
+.form input,.form textarea,.form select{border:0;border-bottom:1px solid #bbb;padding:12px 0;font:inherit;color:var(--deep);background:transparent}
+.form textarea{min-height:130px;grid-column:span 2}
+.form .wide{grid-column:span 2}
+.button{border:0;background:var(--deep);color:#fff;border-radius:22px;padding:10px 20px;font:inherit}
+/* MAP: Office heading, embedded map frame, and location spacing. */
+.office-location{max-width:900px;margin:0 auto;padding:0 5% 100px;text-align:center}
+.location-heading{max-width:620px;margin:0 auto 28px}
+.location-heading h2{font-size:34px;text-transform:uppercase;line-height:1.1;margin:0 0 12px}
+.location-heading p:last-child{margin:0}
+.map-frame{height:360px;overflow:hidden;border-radius:24px;background:#e4e7e8;border:1px solid #d8dcde;box-shadow:0 12px 28px rgba(49,52,119,.1)}
+.map-frame iframe{width:100%;height:100%;border:0}
+/* FOOTER: Contact content, social links, navigation, and legal row. */
+.footer{padding:60px 5%;background:var(--blue);color:#fff}
+.footer-inner{max-width:1160px;margin:auto;padding:35px;display:grid;grid-template-columns:140px 1fr 280px;gap:40px;background:#208bb5;border-radius:28px;font-size:13px}
+.footer-inner img{width:130px}
+.footer h4{margin:0 0 4px}
+.footer p{margin:0 0 20px}
+.social-links{display:flex;gap:18px;margin-top:24px}.social-links a{display:grid;place-items:center;width:28px;height:28px;border:1px solid rgba(255,255,255,.65);border-radius:50%;text-decoration:none!important;transition:background .2s ease,color .2s ease}.social-links a:hover{background:#fff;color:#208bb5}
+.footer-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-weight:700}
+.footer-bottom{max-width:1160px;margin:25px auto 0;display:flex;justify-content:space-between;font-size:12px}
+.footer-bottom span:last-child{display:flex;gap:22px;text-decoration:underline}
+.scroll-top{position:fixed;right:24px;bottom:24px;z-index:10;display:grid;place-items:center;width:44px;height:44px;background:var(--deep);color:#fff;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.2);font-size:16px;transition:transform .2s ease,background .2s ease}.scroll-top:hover{background:var(--blue);transform:translateY(-3px)}
+/* RESPONSIVE: Standardized breakpoint handling for mobile and tablet forms and content blocks. */
+@media (max-width: 1024px){
+  .header{height:auto;align-items:flex-start}
+  .nav{gap:3px;flex-wrap:wrap;justify-content:flex-end;font-size:11px}
+  .contact-main{grid-template-columns:1fr;gap:38px;padding:70px 22px}
+  .contact-hero h1{font-size:52px}
+  .office-location{padding:0 22px 70px}
+  .location-heading h2{font-size:30px}
+  .map-frame{height:300px;border-radius:18px}
+  .form{grid-template-columns:1fr}
+  .form textarea,.form .wide{grid-column:auto}
+  .footer-inner{grid-template-columns:1fr;padding:28px}
+  .footer-bottom{display:block}
+  .footer-bottom span:last-child{margin-top:15px;flex-wrap:wrap}
+}
+
+@media (max-width: 767px){
+  .nav{display:none}
+  .contact-hero{padding:105px 20px}
+  .contact-hero h1{font-size:42px}
+  .contact-main h2{font-size:32px}
+  .details h3{font-size:14px}
+  .map-frame{height:240px}
+}
+
+/* MOTION: Shared page fade, reveal, hover, and reduced-motion rules. */
+.page-enter main,.page-enter .footer{opacity:0;transition:opacity .2s ease}.page-ready main,.page-ready .footer{opacity:1}.page-exit main,.page-exit .footer{opacity:0;transition:opacity .2s ease}
+.header{position:sticky;top:0;z-index:20;transition:box-shadow .25s ease,backdrop-filter .25s ease}.header.is-scrolled{box-shadow:0 8px 24px rgba(23,26,45,.16);backdrop-filter:blur(8px)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .42s ease var(--delay,0ms),transform .42s ease var(--delay,0ms)}.reveal.is-visible{opacity:1;transform:none}
+.details>div{transition:transform .25s ease}.details>div:hover{transform:translateX(4px)}.map-frame{transition:box-shadow .4s ease,transform .4s ease}.map-frame:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(49,52,119,.16)}.form .button{cursor:pointer;transition:transform .2s ease,background-color .2s ease}.form .button:hover{transform:translateY(-3px);background:var(--blue)}.form .button:disabled,.form .button.is-success{background:#208bb5;cursor:default}
+@media (prefers-reduced-motion:reduce){.page-enter main,.page-enter .footer,.page-exit main,.page-exit .footer,.reveal{opacity:1;transform:none;transition:none}.header,.details>div,.map-frame,.form .button{transition:none}}
+
