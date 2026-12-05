@@ -4,9 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="AAHEFA connects African higher education financing agencies." />
+    <meta property="og:site_name" content="AAHEFA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AAHEFA | Financing Africa's future" />
+    <meta property="og:description" content="AAHEFA connects African higher education financing agencies." />
     <link rel="canonical" href="https://www.aahefa.org/" />
     <meta property="og:url" content="https://www.aahefa.org/" />
     <title>AAHEFA | Financing Africa's future</title>
+    <script>
+      (() => {
+        const routeTitles = {
+          '/': "AAHEFA | Financing Africa's future", '/home': "AAHEFA | Financing Africa's future",
+          '/about-us': 'About Us | AAHEFA', '/programs': 'Programs | AAHEFA',
+          '/membership': 'Membership | AAHEFA', '/news': 'News | AAHEFA',
+          '/gallery': 'Gallery | AAHEFA', '/resources': 'Resources | AAHEFA', '/contact': 'Contact Us | AAHEFA'
+        };
+        const metadata = () => {
+          const route = location.pathname.replace(/\\/$/, '') || '/';
+          const title = routeTitles[route] || routeTitles['/'];
+          const canonical = `https://www.aahefa.org${route === '/' ? '/' : route}`;
+          document.title = title;
+          document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonical);
+          document.querySelector('meta[property="og:url"]')?.setAttribute('content', canonical);
+          document.querySelector('meta[property="og:title"]')?.setAttribute('content', title);
+        };
+        addEventListener('popstate', metadata);
+        const pushState = history.pushState;
+        history.pushState = function (...args) { pushState.apply(this, args); metadata(); };
+        metadata();
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800&display=swap" />
