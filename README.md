@@ -414,12 +414,4 @@ Bonus joke for the road:
 
 Why did the developer deploy the website on a Friday evening?
 Because the site deserved a weekend and the server deserved a break. 😎
-# AAEFAA-Project
-# AAEFAA-Project
-# AAEFAA-Project
-# AAEFAA
-# AAEFAA
-# AAEFAA
-# AAEFAA
-# AAEFAA
-# AAEFAA
+
